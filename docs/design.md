@@ -72,3 +72,7 @@
 - [PreviewKit 文件预览](https://developer.huawei.com/consumer/cn/doc/harmonyos-Guides/preview-filepreview/)
 
 SDK 配置和代码根据官方接口资料编写，兼容性以 DevEco Studio 编译与目标设备验证结果为准。
+
+## DevEco Studio 26.0.1 适配
+
+工程和 Hvigor 开发态版本已统一为 `26.0.1`，编译 SDK 改为 `26.0.1`；目标运行版本显式保留 `6.0.0(20)`，最低兼容版本保留 `5.0.0(12)`。ArkUI 页面仍使用 ArkTS 1.0，没有在升级工具链时改写业务逻辑。Windows 打开方法见 [Windows 26.0.1 说明](windows-26.0.1.md)。

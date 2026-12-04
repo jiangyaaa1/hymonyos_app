@@ -3,6 +3,8 @@ oh_modules/
 **/build/
 local.properties
 .idea/
+.sign/
+backups/
 *.p12
 *.p7b
 *.cer

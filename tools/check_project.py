@@ -7,7 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
-files = list(ROOT.rglob('*'))
+excluded = {'.git', '.hvigor', 'oh_modules', 'build', 'deliverables', 'backups', '.sign', '__pycache__'}
+files = [p for p in ROOT.rglob('*') if not set(p.relative_to(ROOT).parts).intersection(excluded)]
 configs = [p for p in files if p.suffix in ('.json', '.json5') and 'deliverables' not in p.parts]
 for path in configs:
     try:
@@ -16,6 +17,17 @@ for path in configs:
         errors.append(f'{path.relative_to(ROOT)}: {error}')
 
 module_root = ROOT / 'entry/src/main'
+project = json.loads((ROOT / 'build-profile.json5').read_text())
+package = json.loads((ROOT / 'oh-package.json5').read_text())
+hvigor = json.loads((ROOT / 'hvigor/hvigor-config.json5').read_text())
+assert package['modelVersion'] == hvigor['modelVersion'], 'Project and Hvigor model versions must agree.'
+assert package['modelVersion'] == '26.0.1', 'This delivery targets DevEco Studio 26.0.1.'
+product = project['app']['products'][0]
+assert product['compileSdkVersion'] == '26.0.1', 'Use the SDK bundled with DevEco Studio 26.0.1.'
+assert product['targetSdkVersion'] == '6.0.0(20)', 'Keep the existing target behavior explicit.'
+assert product['compatibleSdkVersion'] == '5.0.0(12)', 'Do not raise the minimum device version as part of a toolchain upgrade.'
+assert product['runtimeOS'] == 'HarmonyOS'
+assert json.loads((ROOT / 'entry/build-profile.json5').read_text())['buildOption']['arkOptions']['arkTSVersion'] == '1.0'
 resources = module_root / 'resources/base'
 strings = {v['name'] for v in json.loads((resources / 'element/string.json').read_text())['string']}
 colors = {v['name'] for v in json.loads((resources / 'element/color.json').read_text())['color']}

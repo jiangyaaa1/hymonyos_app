@@ -3,7 +3,8 @@
     "signingConfigs": [],
     "products": [{
       "name": "default",
-      "compileSdkVersion": "6.0.0(20)",
+      "compileSdkVersion": "26.0.1",
+      "targetSdkVersion": "6.0.0(20)",
       "compatibleSdkVersion": "5.0.0(12)",
       "runtimeOS": "HarmonyOS",
       "buildOption": { "strictMode": { "caseSensitiveCheck": true, "useNormalizedOHMUrl": true } }

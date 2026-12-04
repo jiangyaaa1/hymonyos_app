@@ -1,6 +1,6 @@
 {
   "apiType": "stageMode",
-  "buildOption": {},
+  "buildOption": { "arkOptions": { "arkTSVersion": "1.0" } },
   "buildOptionSet": [{ "name": "release", "arkOptions": { "obfuscation": { "ruleOptions": { "enable": false } } } }],
   "targets": [{ "name": "default" }]
 }

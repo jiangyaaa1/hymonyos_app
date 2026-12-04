@@ -31,14 +31,16 @@
 
 ## 在 DevEco Studio 中打开
 
-1. 使用支持 HarmonyOS API 20 的 DevEco Studio，安装 **HarmonyOS 6.0.0(20)** SDK。本工程 `compileSdkVersion` 为 `6.0.0(20)`，最低兼容 `5.0.0(12)`。
-2. 选择打开现有项目，选中本目录，让 IDE 同步工程。Hvigor 和 SDK 由 DevEco Studio 提供，工程没有伪造的 `hvigorw` 或本地 SDK 路径。
+1. 本版本适配 **Windows 上的 DevEco Studio 26.0.1**，使用随 IDE 提供的 **HarmonyOS SDK 26.0.1**。工程与 Hvigor 的 `modelVersion` 都设为 `26.0.1`，`compileSdkVersion` 为 `26.0.1`。
+2. 选择打开现有项目，选中含有根目录 `build-profile.json5` 的文件夹，让 IDE 同步工程。Hvigor 和 SDK 由 DevEco Studio 提供，工程没有绑定 Linux 路径或签名证书。Windows 具体操作见 [Windows 26.0.1 打开说明](docs/windows-26.0.1.md)。
 3. 如果 IDE 提示升级工程模型，使用 IDE 提供的迁移功能，并保留 `runtimeOS: HarmonyOS` 与 ArkTS/Stage 配置。先不要改为元服务。
 4. 在项目签名配置中，为自己的开发者账号和测试设备配置签名。当前 `signingConfigs` 为空，不包含任何证书或账号密钥。`com.qingjian.campus` 是开发用包名，正式发布时换成自己的唯一包名。
 5. 先在模拟器检查首页、编辑弹层、学习和生活页面，再在鸿蒙手机验证文件选择、照片、持久化和桌面卡片。
 6. 真机运行后，在桌面长按轻笺图标，按设备系统提供的卡片入口添加「今日轻笺」。
 
 **本次执行环境没有 DevEco Studio、HarmonyOS SDK、Hvigor 或 hdc，尚未进行 ArkTS 编译、HAP 打包、签名或真机运行。**下面的脚本只做有限的静态与业务验证，不能替代鸿蒙编译器。
+
+此次只升级编译工具链：显式保留 `targetSdkVersion: 6.0.0(20)` 和 `compatibleSdkVersion: 5.0.0(12)`，没有把最低可运行的手机系统提升到 26.0.1。ArkUI 页面继续使用 ArkTS 1.0 编译配置。没有用户的 Build 错误输出，不能认定这就是原始报错的全部原因。
 
 ## 可在当前环境运行的检查
 
