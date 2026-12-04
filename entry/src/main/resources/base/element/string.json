@@ -1,0 +1,6 @@
+{ "string": [
+  { "name": "app_name", "value": "轻笺" },
+  { "name": "module_desc", "value": "安排日常、整理学习、一起完成小组任务" },
+  { "name": "widget_desc", "value": "轻笺今日待办，点击回到今天" },
+  { "name": "widget_name", "value": "今日轻笺" }
+] }

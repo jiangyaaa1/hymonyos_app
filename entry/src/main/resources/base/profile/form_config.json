@@ -1,0 +1,6 @@
+{ "forms": [{
+  "name": "TodayCard", "displayName": "$string:widget_name", "description": "$string:widget_desc",
+  "src": "./ets/cards/TodayCard.ets", "uiSyntax": "arkts", "window": { "designWidth": 360, "autoDesignWidth": true },
+  "colorMode": "light", "isDefault": true, "updateEnabled": true, "scheduledUpdateTime": "00:05", "updateDuration": 0,
+  "defaultDimension": "2*4", "supportDimensions": ["2*4"]
+}] }

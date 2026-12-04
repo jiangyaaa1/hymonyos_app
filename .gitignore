@@ -1,0 +1,10 @@
+oh_modules/
+.hvigor/
+**/build/
+local.properties
+.idea/
+*.p12
+*.p7b
+*.cer
+deliverables/
+__pycache__/
